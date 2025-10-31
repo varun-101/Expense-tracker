@@ -12,6 +12,9 @@ const balance = document.getElementById(
   const form = document.getElementById("form");
   const text = document.getElementById("text");
   const amount = document.getElementById("amount");
+  const total_transactions = document.getElementById("total-transactions");
+  const summary_income = document.getElementById("summary-income");
+  const summary_expense = document.getElementById("summary-expense");
   // const dummyTransactions = [
   //   { id: 1, text: "Flower", amount: -20 },
   //   { id: 2, text: "Salary", amount: 300 },
@@ -99,8 +102,11 @@ const balance = document.getElementById(
       -1).toFixed(2);
   
       balance.innerText=`₹${total}`;
-      money_plus.innerText = `₹${income}`;
-      money_minus.innerText = `₹${expense}`;
+      money_plus.innerText = `+₹${income}`;
+      money_minus.innerText = `-₹${expense}`;
+      total_transactions.innerText = transactions.length;
+      summary_income.innerText = `+₹${income}`;
+      summary_expense.innerText = `-₹${expense}`;
   }
   
   
