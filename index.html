@@ -17,7 +17,12 @@
     <div class="container">
       <h4>Your Balance</h4>
       <h1 id="balance">₹0.00</h1>
-      <div class="inc-exp">
+
+      <div class="dashboard">
+        <div>
+          <h4>Total Transactions</h4>
+          <p id="total-transactions">0</p>
+        </div>
         <div>
           <h4>Income</h4>
           <p id="money-plus" class="money-plus">
@@ -32,12 +37,13 @@
         </div>
       </div>
 
+      <h3>Data Visualization</h3>
+      <div class="chart-container">
+        <canvas id="expense-chart"></canvas>
+      </div>
+
       <h3>All Transactions</h3>
       <ul id="list" class="list">
-        <!-- <li class="minus">
-          Cash <span>-$400</span
-          ><button class="delete-btn">x</button>
-        </li> -->
       </ul>
       <h3>Add New Transaction</h3>
       <form id="form">
@@ -52,7 +58,7 @@
           <button class="btn">Submit</button>
       </form>
     </div>
-    <!-- JavaYscript Project  -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
