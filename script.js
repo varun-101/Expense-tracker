@@ -12,20 +12,15 @@ const balance = document.getElementById(
   const form = document.getElementById("form");
   const text = document.getElementById("text");
   const amount = document.getElementById("amount");
-  // const dummyTransactions = [
-  //   { id: 1, text: "Flower", amount: -20 },
-  //   { id: 2, text: "Salary", amount: 300 },
-  //   { id: 3, text: "Book", amount: -10 },
-  //   { id: 4, text: "Camera", amount: 150 },
-  // ];
-  
-  // let transactions = dummyTransactions;
+  const ctx = document.getElementById('myChart').getContext('2d');
+
   
   //last 
   const localStorageTransactions = JSON.parse(localStorage.getItem('transactions'));
   
   let transactions = localStorage.getItem('transactions') !== null ? localStorageTransactions : [];
-  
+  let myChart;
+
   //5
   //Add Transaction
   function addTransaction(e){
@@ -101,6 +96,8 @@ const balance = document.getElementById(
       balance.innerText=`₹${total}`;
       money_plus.innerText = `₹${income}`;
       money_minus.innerText = `₹${expense}`;
+
+      updateChart(income, expense);
   }
   
   
@@ -125,6 +122,44 @@ const balance = document.getElementById(
     list.innerHTML =null;
     transactions.forEach(addTransactionDOM);
     updateValues();
+  }
+
+  // Chart logic
+  function updateChart(income, expense) {
+    if (myChart) {
+        myChart.destroy();
+    }
+    myChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Income', 'Expense'],
+            datasets: [{
+                label: 'Amount',
+                data: [income, expense],
+                backgroundColor: [
+                    '#2ecc71',
+                    '#c0392b'
+                ],
+                borderColor: [
+                    '#27ae60',
+                    '#a52a2a'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Income vs Expense'
+                }
+            }
+        }
+    });
   }
   
   Init();
