@@ -12,14 +12,10 @@ const balance = document.getElementById(
   const form = document.getElementById("form");
   const text = document.getElementById("text");
   const amount = document.getElementById("amount");
-  // const dummyTransactions = [
-  //   { id: 1, text: "Flower", amount: -20 },
-  //   { id: 2, text: "Salary", amount: 300 },
-  //   { id: 3, text: "Book", amount: -10 },
-  //   { id: 4, text: "Camera", amount: 150 },
-  // ];
-  
-  // let transactions = dummyTransactions;
+  const chartCanvas = document.getElementById("expense-chart");
+
+  // Pie chart instance
+  let expenseChart;
   
   //last 
   const localStorageTransactions = JSON.parse(localStorage.getItem('transactions'));
@@ -101,6 +97,44 @@ const balance = document.getElementById(
       balance.innerText=`₹${total}`;
       money_plus.innerText = `₹${income}`;
       money_minus.innerText = `₹${expense}`;
+
+      updateChart(income, expense);
+  }
+
+  // Update Pie Chart
+  function updateChart(income, expense) {
+    const chartData = {
+        labels: ['Income', 'Expense'],
+        datasets: [{
+            data: [income, expense],
+            backgroundColor: ['#2ecc71', '#c0392b'],
+            borderColor: ['#27ae60', '#a52e22'],
+            borderWidth: 1
+        }]
+    };
+
+    if (expenseChart) {
+        expenseChart.data = chartData;
+        expenseChart.update();
+    } else {
+        expenseChart = new Chart(chartCanvas, {
+            type: 'pie',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Income vs Expense Distribution'
+                    }
+                }
+            }
+        });
+    }
   }
   
   
