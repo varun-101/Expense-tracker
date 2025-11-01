@@ -157,9 +157,9 @@ input[type="text"], input[type="number"]{
     opacity: 1;
 }
 
-
-
-
-
-
- 
+.chart-container {
+    background-color: #f0f1f2;
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    margin: 20px 0;
+}
