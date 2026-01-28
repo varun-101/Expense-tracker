@@ -1,5 +1,8 @@
 :root{
     --box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    --primary-color: #ffc0cb; /* Pink */
+    --income-color: #2ecc71;
+    --expense-color: #c0392b;
 }
 
 *{
@@ -7,7 +10,7 @@
 }
 
 body{
-    background-color: snow;
+    background-color: var(--primary-color);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -56,11 +59,11 @@ h4{
 }
 
 #money-plus{
-    color: #2ecc71;
+    color: var(--income-color);
 }
 
 #money-minus{
-    color: #c0392b
+    color: var(--expense-color);
 }
 
 label{
@@ -100,12 +103,13 @@ input[type="text"], input[type="number"]{
     box-shadow: inset 0 0 0 2px #616467;
     background-color: transparent;
     height: 48px;
-    :hover{
-        color: #fff;
-        background-color: #616467;
-    }
     margin: 10px 0 30px;
     width: 100%;
+}
+
+.btn:hover{
+    color: #fff;
+    background-color: #616467;
 }
 
 .btn:focus{
@@ -130,11 +134,11 @@ input[type="text"], input[type="number"]{
 }
 
 .list li.plus{
-    border-right: 5px solid #2ecc71;
+    border-right: 5px solid var(--income-color);
 }
 
 .list li.minus{
-    border-right: 5px solid #c0392b;
+    border-right: 5px solid var(--expense-color);
 }
 
 .delete-btn{
@@ -157,9 +161,6 @@ input[type="text"], input[type="number"]{
     opacity: 1;
 }
 
-
-
-
-
-
- 
+.chart-container {
+    margin: 20px 0;
+}
