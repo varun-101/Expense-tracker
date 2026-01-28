@@ -39,6 +39,13 @@
           ><button class="delete-btn">x</button>
         </li> -->
       </ul>
+
+      <!-- Chart.js Canvas -->
+      <h3>Expense Distribution</h3>
+      <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+      </div>
+
       <h3>Add New Transaction</h3>
       <form id="form">
           <div class="form-control">
@@ -46,13 +53,16 @@
               <input type="text" id="text" placeholder="Enter Text...."/>
           </div>
           <div class="form-control">
-              <label for="amount">Amount <br> (negative - expense ,positive - income )</label>
+              <label for="amount">Amount <br> (negative - expense, positive - income)</label>
               <input type="number" id="amount" placeholder="Enter amount..."> 
           </div>
           <button class="btn">Submit</button>
       </form>
     </div>
-    <!-- JavaYscript Project  -->
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Main Script -->
     <script src="script.js"></script>
   </body>
 </html>

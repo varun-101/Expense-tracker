@@ -100,12 +100,11 @@ input[type="text"], input[type="number"]{
     box-shadow: inset 0 0 0 2px #616467;
     background-color: transparent;
     height: 48px;
-    :hover{
-        color: #fff;
-        background-color: #616467;
-    }
-    margin: 10px 0 30px;
-    width: 100%;
+}
+
+.btn:hover{
+    color: #fff;
+    background-color: #616467;
 }
 
 .btn:focus{
@@ -157,9 +156,42 @@ input[type="text"], input[type="number"]{
     opacity: 1;
 }
 
+/* Chart.js Container */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    margin: 20px 0;
+}
 
-
-
-
-
- 
+/* Print-friendly styles */
+@media print {
+    body {
+        background-color: #fff;
+        font-size: 12pt;
+    }
+    .container {
+        width: 100%;
+        margin: 0;
+        box-shadow: none;
+    }
+    h2, h3, h4 {
+        color: #000;
+        border-color: #000;
+    }
+    #form, .btn, .delete-btn {
+        display: none; /* Hide form and buttons when printing */
+    }
+    .list li {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    .inc-exp {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    .chart-container {
+        page-break-before: always; /* Start chart on a new page */
+        height: 80vh; /* Adjust chart height for printing */
+    }
+}
